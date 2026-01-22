@@ -1,0 +1,103 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Patrick Hand', cursive; /* Font tulisan tangan */
+    font-weight: bold;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Background kayak kertas buku tulis */
+    background-color: #f0f0f0; 
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+    background-size: 20px 20px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator-grid {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    grid-template-columns: repeat(4, 90px);
+    grid-template-rows: minmax(100px, auto) repeat(5, 90px);
+    gap: 15px; /* Jarak antar tombol biar gak nempel */
+    
+    /* Frame Kalkulator */
+    background: #fff;
+    padding: 20px;
+    border: 3px solid #222;
+    /* Trik bikin kotak 'penyok' organik */
+    border-radius: 2% 6% 5% 4% / 1% 1% 2% 4%;
+    /* Shadow kasar ala komik */
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+    transform: rotate(-2deg); /* Miringin dikit biar asik */
+}
+
+.calculator-grid > button {
+    cursor: pointer;
+    font-size: 2rem;
+    border: 2px solid #222;
+    background-color: white;
+    /* Tiap tombol penyoknya beda-beda dikit */
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    transition: all 0.1s;
+    box-shadow: 3px 3px 0px #222; /* Shadow tombol */
+}
+
+.calculator-grid > button:hover {
+    background-color: #ffeaa7; /* Warna kuning stabilo pas di-hover */
+    transform: translateY(-2px);
+}
+
+.calculator-grid > button:active {
+    /* Efek tombol ditekan */
+    transform: translateY(2px) translateX(2px);
+    box-shadow: 0px 0px 0px #222;
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* Tombol Khusus (Biar makin Doodle) */
+button[data-all-clear] { background-color: #ff7675; color: white; border: 2px solid #222; } /* Merah pudar */
+button[data-delete] { background-color: #fab1a0; border: 2px solid #222; } /* Orange pudar */
+button[data-equals] { 
+    background-color: #55efc4; /* Hijau mint */
+    border: 2px solid #222;
+    border-radius: 10px 200px 15px 180px / 200px 15px 180px 15px; /* Bentuk lebih lonjong */
+}
+
+.output {
+    grid-column: 1 / -1;
+    background-color: #2d3436; /* Layar hitam papan tulis */
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    flex-direction: column;
+    padding: 15px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    word-break: break-all;
+    
+    /* Bentuk layar juga gak kotak sempurna */
+    border: 3px solid #000;
+    border-radius: 5px 25px 5px 25px / 25px 5px 25px 5px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5); /* Shadow ke dalem */
+}
+
+.output .previous-operand {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+}
+
+.output .current-operand {
+    color: white;
+    font-size: 2.5rem;
+    font-family: 'Patrick Hand', cursive;
+    letter-spacing: 2px;
+}
